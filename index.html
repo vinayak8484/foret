@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORÊT — Café & Küche, Berlin Mitte</title>
+    <meta name="description" content="FORÊT – ein Ort für langsame Morgen, saisonale Küche und bewusstes Genießen. Berlin Mitte.">
+    <meta name="keywords" content="FORÊT, Café Berlin, Brunch, saisonale Küche, Berlin Mitte, Premium Café">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ─── RESET & BASE ─────────────────────────────── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green-deep:  #0A1A0D;
+            --green-mid:   #122016;
+            --green-panel: #0F1C12;
+            --cream:       #F2EDE3;
+            --cream-dim:   #C8BFA8;
+            --gold:        #C4A35A;
+            --gold-dim:    rgba(196,163,90,0.25);
+            --gold-line:   rgba(196,163,90,0.15);
+            --white:       #FAFAF8;
+            --transition:  cubic-bezier(0.76,0,0.24,1);
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            background: var(--green-deep);
+            color: var(--cream);
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        a { text-decoration: none; color: inherit; }
+
+        /* ─── CUSTOM CURSOR ─────────────────────────────── */
+        .cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s var(--transition), height 0.3s var(--transition), background 0.3s;
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 36px;
+            height: 36px;
+            border: 1px solid rgba(196,163,90,0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: all 0.15s var(--transition);
+        }
+        .cursor.hovering { width: 14px; height: 14px; background: var(--cream); }
+        .cursor-ring.hovering { width: 52px; height: 52px; border-color: var(--cream); }
+
+        /* ─── PAGE INTRO ─────────────────────────────────── */
+        #intro {
+            position: fixed;
+            inset: 0;
+            background: var(--green-deep);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+            transition: opacity 0.9s var(--transition), visibility 0.9s;
+        }
+        #intro.hidden { opacity: 0; visibility: hidden; }
+        .intro-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            color: var(--cream);
+            opacity: 0;
+            animation: introFade 1.2s 0.3s var(--transition) forwards;
+        }
+        .intro-line {
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            animation: introLine 1.2s 0.5s var(--transition) forwards;
+        }
+        .intro-sub {
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0;
+            animation: introFade 0.8s 0.9s ease forwards;
+        }
+        @keyframes introFade { to { opacity: 1; } }
+        @keyframes introLine { to { width: 120px; } }
+
+        /* ─── NAV ────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 48px;
+            transition: background 0.6s ease, padding 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(10,26,13,0.92);
+            backdrop-filter: blur(16px);
+            padding: 18px 48px;
+            border-bottom: 1px solid var(--gold-line);
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            color: var(--cream);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--cream-dim);
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 10px 22px;
+            border: 1px solid var(--gold-dim);
+            color: var(--gold);
+            transition: background 0.3s, color 0.3s, border-color 0.3s;
+        }
+        .nav-cta:hover { background: var(--gold); color: var(--green-deep); border-color: var(--gold); }
+        .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+        .nav-hamburger span { width: 24px; height: 1px; background: var(--cream); display: block; transition: 0.3s; }
+
+        /* ─── HERO ───────────────────────────────────────── */
+        #hero {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 80px 60px 80px 48px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-eyebrow {
+            font-size: 0.65rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+        }
+        .hero-headline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 7vw, 7.5rem);
+            font-weight: 300;
+            line-height: 0.9;
+            color: var(--cream);
+            margin-bottom: 48px;
+        }
+        .hero-headline em { font-style: italic; color: var(--gold); }
+        .hero-desc {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--cream-dim);
+            max-width: 340px;
+            margin-bottom: 48px;
+        }
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gold);
+            color: var(--green-deep);
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 500;
+            padding: 14px 30px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        .btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
+        .btn-ghost {
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--cream-dim);
+            border-bottom: 1px solid var(--gold-dim);
+            padding-bottom: 3px;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.05);
+            transition: transform 8s ease;
+        }
+        .hero-right::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, var(--green-deep) 0%, transparent 30%);
+        }
+        .hero-scroll-hint {
+            position: absolute;
+            bottom: 36px;
+            right: 48px;
+            writing-mode: vertical-rl;
+            font-size: 0.62rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--cream-dim);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        .hero-scroll-hint::after {
+            content: '';
+            width: 1px;
+            height: 60px;
+            background: var(--gold);
+            animation: scrollLine 2s ease-in-out infinite;
+        }
+        @keyframes scrollLine {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.3); opacity: 0.4; }
+        }
+
+        /* ─── MARQUEE TAPE ───────────────────────────────── */
+        .tape {
+            background: var(--gold);
+            padding: 14px 0;
+            overflow: hidden;
+            display: flex;
+        }
+        .tape-track {
+            display: flex;
+            gap: 0;
+            animation: tapeScroll 20s linear infinite;
+            white-space: nowrap;
+        }
+        .tape-item {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: var(--green-deep);
+            padding: 0 30px;
+        }
+        .tape-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--green-deep);
+            border-radius: 50%;
+            margin-left: 30px;
+        }
+        @keyframes tapeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ─── SECTION TITLE STYLE ─────────────────────────── */
+        .s-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .s-label::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+        .s-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 5vw, 5rem);
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--cream);
+        }
+        .s-title em { font-style: italic; color: var(--gold); }
+        .s-body {
+            font-size: 0.88rem;
+            line-height: 1.85;
+            color: var(--cream-dim);
+        }
+
+        /* ─── ABOUT ──────────────────────────────────────── */
+        #about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 90vh;
+        }
+        .about-image {
+            position: relative;
+            overflow: hidden;
+        }
+        .about-image img { transform: scale(1.08); transition: transform 6s ease; }
+        .about-image:hover img { transform: scale(1); }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(10,26,13,0.3), transparent 60%);
+        }
+        .about-content {
+            background: var(--green-panel);
+            padding: 100px 80px 100px 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .about-stat-row {
+            display: flex;
+            gap: 48px;
+            margin-top: 56px;
+            padding-top: 40px;
+            border-top: 1px solid var(--gold-line);
+        }
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream-dim);
+            margin-top: 6px;
+        }
+
+        /* ─── DISHES ─────────────────────────────────────── */
+        #dishes {
+            padding: 120px 48px;
+            background: var(--green-deep);
+        }
+        .dishes-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 72px;
+        }
+        .dishes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .dish-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: none;
+        }
+        .dish-card img {
+            transition: transform 0.7s var(--transition);
+        }
+        .dish-card:hover img { transform: scale(1.06); }
+        .dish-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10,26,13,0.95) 0%, transparent 55%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px 28px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s var(--transition);
+        }
+        .dish-card:hover .dish-card-overlay { opacity: 1; transform: translateY(0); }
+        .dish-tag {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .dish-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1.1;
+        }
+        .dish-price {
+            font-size: 0.8rem;
+            color: var(--cream-dim);
+            margin-top: 8px;
+        }
+        /* Always-visible bottom strip on dish */
+        .dish-bottom {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 24px 28px;
+            background: linear-gradient(to top, rgba(10,26,13,0.9), transparent);
+        }
+        .dish-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+        }
+
+        /* ─── STATEMENT ──────────────────────────────────── */
+        #statement {
+            padding: 140px 48px;
+            background: var(--green-panel);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        #statement::before {
+            content: 'FORÊT';
+            position: absolute;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(8rem, 18vw, 18rem);
+            font-weight: 300;
+            color: rgba(196,163,90,0.04);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            letter-spacing: 0.1em;
+            pointer-events: none;
+        }
+        .statement-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4.5vw, 4.5rem);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.2;
+            color: var(--cream);
+            max-width: 900px;
+            margin: 0 auto 32px;
+            position: relative;
+        }
+        .statement-attr {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        /* ─── MENU PREVIEW ───────────────────────────────── */
+        #menu-preview {
+            padding: 120px 48px;
+            background: var(--green-deep);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1px 1fr 1px 1fr;
+            gap: 0;
+            margin-top: 72px;
+        }
+        .menu-divider { background: var(--gold-line); }
+        .menu-category {
+            padding: 0 48px;
+        }
+        .menu-category:first-child { padding-left: 0; }
+        .menu-category:last-child { padding-right: 0; }
+        .menu-cat-label {
+            font-size: 0.62rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 36px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gold-line);
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(196,163,90,0.06);
+            gap: 16px;
+        }
+        .menu-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1.3;
+        }
+        .menu-item-sub {
+            font-size: 0.72rem;
+            color: var(--cream-dim);
+            margin-top: 3px;
+        }
+        .menu-item-price {
+            font-size: 0.82rem;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+        .menu-cta {
+            margin-top: 80px;
+            text-align: center;
+        }
+
+        /* ─── GALLERY STRIP ──────────────────────────────── */
+        #gallery {
+            overflow: hidden;
+        }
+        .gallery-strip {
+            display: flex;
+            gap: 3px;
+        }
+        .gallery-strip-item {
+            flex: 0 0 380px;
+            height: 520px;
+            overflow: hidden;
+            position: relative;
+        }
+        .gallery-strip-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--transition);
+        }
+        .gallery-strip-item:hover img { transform: scale(1.06); }
+        .gallery-strip-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(242,237,227,0.5);
+        }
+
+        /* ─── FLOATING REVIEWS ───────────────────────────── */
+        #reviews {
+            padding: 100px 0;
+            background: var(--green-panel);
+            overflow: hidden;
+        }
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 64px;
+            padding: 0 48px;
+        }
+        .marquee-wrapper {
+            overflow: hidden;
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+        .marquee-track {
+            display: flex;
+            gap: 20px;
+            width: max-content;
+            animation: marqueeScroll 45s linear infinite;
+            padding: 6px 10px 12px;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+        .m-card {
+            flex: 0 0 320px;
+            background: rgba(196,163,90,0.05);
+            border: 1px solid var(--gold-line);
+            border-radius: 3px;
+            padding: 32px 28px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .m-card:hover { border-color: var(--gold-dim); transform: translateY(-4px); }
+        .m-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 3px; margin-bottom: 16px; }
+        .m-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; line-height: 1.65; color: var(--cream); margin-bottom: 20px; }
+        .m-author { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-dim); }
+        @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ─── RESERVATION ────────────────────────────────── */
+        #reservation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+        }
+        .res-image {
+            position: relative;
+            overflow: hidden;
+        }
+        .res-image img { height: 100%; object-fit: cover; }
+        .res-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 60%, var(--green-panel) 100%);
+        }
+        .res-content {
+            background: var(--green-panel);
+            padding: 100px 70px 100px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .res-form {
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .res-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label {
+            font-size: 0.6rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: rgba(196,163,90,0.05);
+            border: 1px solid var(--gold-line);
+            color: var(--cream);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 300;
+            padding: 13px 16px;
+            outline: none;
+            transition: border-color 0.3s;
+            width: 100%;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: var(--gold); }
+        .form-group select option { background: var(--green-deep); }
+        .form-group textarea { resize: vertical; min-height: 90px; }
+        .btn-wa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 500;
+            padding: 16px;
+            cursor: none;
+            transition: background 0.3s, color 0.3s;
+            margin-top: 8px;
+        }
+        .btn-wa:hover { background: var(--gold); color: var(--green-deep); }
+        .btn-wa svg { width: 18px; height: 18px; fill: currentColor; }
+        .res-note {
+            font-size: 0.7rem;
+            color: var(--cream-dim);
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .res-note::before { content: '—'; color: var(--gold); }
+
+        /* ─── FOOTER ─────────────────────────────────────── */
+        footer {
+            background: var(--green-deep);
+            border-top: 1px solid var(--gold-line);
+            padding: 72px 48px 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 72px;
+        }
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--cream);
+            margin-bottom: 20px;
+        }
+        .footer-tagline {
+            font-size: 0.8rem;
+            line-height: 1.7;
+            color: var(--cream-dim);
+            max-width: 240px;
+        }
+        .footer-col h4 {
+            font-size: 0.6rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a {
+            font-size: 0.8rem;
+            color: var(--cream-dim);
+            transition: color 0.3s;
+        }
+        .footer-col ul li a:hover { color: var(--gold); }
+        .footer-col p {
+            font-size: 0.8rem;
+            color: var(--cream-dim);
+            line-height: 1.8;
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 32px;
+            border-top: 1px solid var(--gold-line);
+        }
+        .footer-copy {
+            font-size: 0.7rem;
+            color: rgba(200,191,168,0.4);
+        }
+        .footer-copy a { color: var(--gold); }
+        .footer-socials { display: flex; gap: 20px; }
+        .footer-socials a {
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream-dim);
+            transition: color 0.3s;
+        }
+        .footer-socials a:hover { color: var(--gold); }
+
+        /* ─── SCROLL REVEAL ──────────────────────────────── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s var(--transition), transform 0.9s var(--transition);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.45s; }
+
+        /* ─── WHATSAPP FLOAT ─────────────────────────────── */
+        .wa-float {
+            position: fixed;
+            bottom: 32px;
+            right: 36px;
+            z-index: 200;
+            width: 52px;
+            height: 52px;
+            background: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(196,163,90,0.35);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(196,163,90,0.5); }
+        .wa-float svg { width: 26px; height: 26px; fill: var(--green-deep); }
+
+        /* ─── RESPONSIVE ─────────────────────────────────── */
+        @media (max-width: 900px) {
+            nav { padding: 22px 24px; }
+            nav.scrolled { padding: 16px 24px; }
+            .nav-links, .nav-cta { display: none; }
+            .nav-hamburger { display: flex; }
+            #hero { grid-template-columns: 1fr; }
+            .hero-right { display: none; }
+            .hero-left { padding: 120px 24px 60px; }
+            #about { grid-template-columns: 1fr; }
+            .about-image { height: 55vw; }
+            .about-content { padding: 60px 24px; }
+            #dishes { padding: 80px 24px; }
+            .dishes-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+            .dishes-grid { grid-template-columns: 1fr; }
+            .dish-card { aspect-ratio: 4/3; }
+            #statement { padding: 80px 24px; }
+            #menu-preview { padding: 80px 24px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-divider { height: 1px; width: 100%; background: var(--gold-line); }
+            .menu-category { padding: 40px 0; }
+            #reservation { grid-template-columns: 1fr; }
+            .res-image { height: 55vw; }
+            .res-content { padding: 60px 24px; }
+            .res-row { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 16px; }
+            .gallery-strip-item { flex: 0 0 260px; height: 360px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/491636414197?text=Hallo%20FOR%C3%8AT!%20Ich%20m%C3%B6chte%20einen%20Tisch%20reservieren." class="wa-float" target="_blank" title="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.113 1.524 5.843L0 24l6.343-1.501A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.674-.487-5.22-1.341l-.374-.222-3.876.917.974-3.769-.243-.39A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    </a>
+
+    <!-- Page Intro -->
+    <div id="intro">
+        <div class="intro-logo">FORÊT</div>
+        <div class="intro-line"></div>
+        <div class="intro-sub">Berlin Mitte · Café & Küche</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <a href="#" class="nav-logo">FORÊT</a>
+        <ul class="nav-links">
+            <li><a href="#about">Über uns</a></li>
+            <li><a href="#menu-preview">Speisekarte</a></li>
+            <li><a href="#gallery">Atmosphäre</a></li>
+            <li><a href="#reservation" class="nav-cta">Reservieren</a></li>
+        </ul>
+        <div class="nav-hamburger" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="hero-left">
+            <p class="hero-eyebrow reveal">Berlin Mitte · Seit 2019</p>
+            <h1 class="hero-headline reveal reveal-delay-1">
+                Wo Zeit<br>
+                <em>langsamer</em><br>
+                wird
+            </h1>
+            <p class="hero-desc reveal reveal-delay-2">
+                Saisonale Küche, handgepflückter Kaffee und Räume,
+                die zum Verweilen einladen. FORÊT ist kein Café —
+                es ist ein Ritual.
+            </p>
+            <div class="hero-actions reveal reveal-delay-3">
+                <a href="#menu-preview" class="btn-primary">Speisekarte entdecken</a>
+                <a href="#about" class="btn-ghost">Unsere Geschichte</a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <img src="https://images.pexels.com/photos/1579739/pexels-photo-1579739.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="FORÊT Atmosphäre" id="hero-img">
+        </div>
+        <div class="hero-scroll-hint">Scroll</div>
+    </section>
+
+    <!-- Tape -->
+    <div class="tape">
+        <div class="tape-track">
+            <span class="tape-item">Saisonale Küche<span class="tape-dot"></span></span>
+            <span class="tape-item">Specialty Coffee<span class="tape-dot"></span></span>
+            <span class="tape-item">Berlin Mitte<span class="tape-dot"></span></span>
+            <span class="tape-item">Täglich 8–18 Uhr<span class="tape-dot"></span></span>
+            <span class="tape-item">Brunch · Lunch · Kaffee<span class="tape-dot"></span></span>
+            <span class="tape-item">Saisonale Küche<span class="tape-dot"></span></span>
+            <span class="tape-item">Specialty Coffee<span class="tape-dot"></span></span>
+            <span class="tape-item">Berlin Mitte<span class="tape-dot"></span></span>
+            <span class="tape-item">Täglich 8–18 Uhr<span class="tape-dot"></span></span>
+            <span class="tape-item">Brunch · Lunch · Kaffee<span class="tape-dot"></span></span>
+        </div>
+    </div>
+
+    <!-- About -->
+    <section id="about">
+        <div class="about-image">
+            <img src="https://images.pexels.com/photos/3184188/pexels-photo-3184188.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="FORÊT Innenraum">
+        </div>
+        <div class="about-content">
+            <p class="s-label reveal">Über uns</p>
+            <h2 class="s-title reveal reveal-delay-1">
+                Langsam.<br>
+                Bewusst.<br>
+                <em>Unvergesslich.</em>
+            </h2>
+            <p class="s-body reveal reveal-delay-2" style="margin-top: 32px;">
+                FORÊT entstand aus dem Wunsch, inmitten der Berliner Hektik einen Ort der Stille zu schaffen.
+                Unsere Küche ist saisonal, lokal und ehrlich — jedes Gericht erzählt die Geschichte seiner Zutaten.
+            </p>
+            <p class="s-body reveal reveal-delay-3" style="margin-top: 16px;">
+                Von Sonnenaufgang bis Nachmittag begleiten wir euch durch den Tag: mit handgeröstetem Specialty Coffee,
+                hausgemachten Brötchen und Gerichten, die Langsamkeit feiern.
+            </p>
+            <div class="about-stat-row reveal reveal-delay-4">
+                <div>
+                    <div class="stat-num">5+</div>
+                    <div class="stat-label">Jahre Erfahrung</div>
+                </div>
+                <div>
+                    <div class="stat-num">12</div>
+                    <div class="stat-label">Lokale Partner</div>
+                </div>
+                <div>
+                    <div class="stat-num">4.9</div>
+                    <div class="stat-label">Google Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dishes -->
+    <section id="dishes">
+        <div class="dishes-header">
+            <div>
+                <p class="s-label reveal">Signature</p>
+                <h2 class="s-title reveal reveal-delay-1">Unsere<br><em>Lieblingsgerichte</em></h2>
+            </div>
+            <a href="#menu-preview" class="btn-ghost reveal reveal-delay-2">Alle Gerichte →</a>
+        </div>
+        <div class="dishes-grid">
+            <div class="dish-card reveal">
+                <img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Latte Art">
+                <div class="dish-bottom"><div class="dish-num">01</div></div>
+                <div class="dish-card-overlay">
+                    <p class="dish-tag">Kaffee</p>
+                    <p class="dish-name">Single Origin<br>Flat White</p>
+                    <p class="dish-price">€4.80</p>
+                </div>
+            </div>
+            <div class="dish-card reveal reveal-delay-1">
+                <img src="https://images.pexels.com/photos/2097090/pexels-photo-2097090.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Brunch">
+                <div class="dish-bottom"><div class="dish-num">02</div></div>
+                <div class="dish-card-overlay">
+                    <p class="dish-tag">Brunch</p>
+                    <p class="dish-name">Forest<br>Brunch Board</p>
+                    <p class="dish-price">€18.50</p>
+                </div>
+            </div>
+            <div class="dish-card reveal reveal-delay-2">
+                <img src="https://images.pexels.com/photos/1291712/pexels-photo-1291712.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Pancakes">
+                <div class="dish-bottom"><div class="dish-num">03</div></div>
+                <div class="dish-card-overlay">
+                    <p class="dish-tag">Frühstück</p>
+                    <p class="dish-name">Ricotta<br>Pancakes</p>
+                    <p class="dish-price">€14.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statement -->
+    <section id="statement">
+        <blockquote class="statement-quote reveal">
+            „Das Beste, was ein Café tun kann, ist Zeit verschwinden zu lassen."
+        </blockquote>
+        <p class="statement-attr reveal reveal-delay-1">— FORÊT Philosophie</p>
+    </section>
+
+    <!-- Menu Preview -->
+    <section id="menu-preview">
+        <div style="max-width: 600px;">
+            <p class="s-label reveal">Speisekarte</p>
+            <h2 class="s-title reveal reveal-delay-1">Eine Auswahl<br>unserer <em>Küche</em></h2>
+        </div>
+        <div class="menu-grid">
+            <!-- Frühstück -->
+            <div class="menu-category reveal">
+                <p class="menu-cat-label">Frühstück</p>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Sourdough Toast</div>
+                        <div class="menu-item-sub">Avocado, Zitrone, Microgreens</div>
+                    </div>
+                    <div class="menu-item-price">€11.50</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Eggs Benedict</div>
+                        <div class="menu-item-sub">Pochiertes Ei, Hollandaise, Schinken</div>
+                    </div>
+                    <div class="menu-item-price">€14.00</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Granola Bowl</div>
+                        <div class="menu-item-sub">Saisonale Früchte, Joghurt, Honig</div>
+                    </div>
+                    <div class="menu-item-price">€9.50</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Ricotta Pancakes</div>
+                        <div class="menu-item-sub">Beerenragout, Puderzucker</div>
+                    </div>
+                    <div class="menu-item-price">€14.00</div>
+                </div>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <!-- Mittag -->
+            <div class="menu-category reveal reveal-delay-1">
+                <p class="menu-cat-label">Mittagstisch</p>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Saison-Salat</div>
+                        <div class="menu-item-sub">Grüne Kräuter, Nüsse, Vinaigrette</div>
+                    </div>
+                    <div class="menu-item-price">€13.50</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Flammkuchen</div>
+                        <div class="menu-item-sub">Crème fraîche, Zwiebeln, Speck</div>
+                    </div>
+                    <div class="menu-item-price">€15.50</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Lachstartar</div>
+                        <div class="menu-item-sub">Kapern, Dill, Toastbrot</div>
+                    </div>
+                    <div class="menu-item-price">€18.00</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Pilz-Risotto</div>
+                        <div class="menu-item-sub">Waldpilze, Parmesan, Trüffelöl</div>
+                    </div>
+                    <div class="menu-item-price">€17.00</div>
+                </div>
+            </div>
+
+            <div class="menu-divider"></div>
+
+            <!-- Getränke -->
+            <div class="menu-category reveal reveal-delay-2">
+                <p class="menu-cat-label">Specialty Coffee</p>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Flat White</div>
+                        <div class="menu-item-sub">Single Origin, Micro Roast</div>
+                    </div>
+                    <div class="menu-item-price">€4.80</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Cold Brew</div>
+                        <div class="menu-item-sub">12h-Kaltextraktion</div>
+                    </div>
+                    <div class="menu-item-price">€5.50</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Matcha Latte</div>
+                        <div class="menu-item-sub">Zeremonieller Grad, Haferdrink</div>
+                    </div>
+                    <div class="menu-item-price">€5.80</div>
+                </div>
+                <div class="menu-item">
+                    <div>
+                        <div class="menu-item-name">Hauslimonade</div>
+                        <div class="menu-item-sub">Saisonal, frisch gepresst</div>
+                    </div>
+                    <div class="menu-item-price">€4.50</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Strip -->
+    <section id="gallery">
+        <div class="gallery-strip">
+            <div class="gallery-strip-item">
+                <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kaffee">
+                <span class="gallery-strip-caption">Kaffee</span>
+            </div>
+            <div class="gallery-strip-item">
+                <img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Atmosphäre">
+                <span class="gallery-strip-caption">Atmosphäre</span>
+            </div>
+            <div class="gallery-strip-item">
+                <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Frühstück">
+                <span class="gallery-strip-caption">Frühstück</span>
+            </div>
+            <div class="gallery-strip-item">
+                <img src="https://images.pexels.com/photos/376464/pexels-photo-376464.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Küche">
+                <span class="gallery-strip-caption">Küche</span>
+            </div>
+            <div class="gallery-strip-item">
+                <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Interieur">
+                <span class="gallery-strip-caption">Interieur</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+        <div class="reviews-header">
+            <p class="s-label reveal" style="justify-content: center;"><span></span>Was Gäste sagen</p>
+            <h2 class="s-title reveal reveal-delay-1" style="text-align: center; font-size: clamp(2rem, 4vw, 3.5rem);">
+                Echte Stimmen. <em>Echter Genuss.</em>
+            </h2>
+        </div>
+        <div class="marquee-wrapper">
+            <div class="marquee-track">
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Das beste Frühstück, das ich in Berlin je hatte. Jedes Detail stimmt – von der Musik bis zum letzten Bissen."</p>
+                    <p class="m-author">— Lena K., Berlin</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Der Kaffee ist außergewöhnlich. Single Origin, perfekt gezogen. Ich komme jetzt jeden Samstag."</p>
+                    <p class="m-author">— Markus T., Berlin</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„FORÊT ist mein Lieblingsort in Mitte. Die Atmosphäre ist so besonders – ruhig, grün, warm."</p>
+                    <p class="m-author">— Julia R., Prenzlauer Berg</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Die Eggs Benedict sind ein Kunstwerk. Das ist kein Brunch – das ist Erfahrung."</p>
+                    <p class="m-author">— Sophie M., Kreuzberg</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Endlich ein Café, das Qualität über Quantität stellt. Saisonale Gerichte, ehrliche Zutaten."</p>
+                    <p class="m-author">— David H., Friedrichshain</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Die Ricotta Pancakes haben mein Leben verändert. Kein Scherz. Ich träume davon."</p>
+                    <p class="m-author">— Anna B., Charlottenburg</p>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Das beste Frühstück, das ich in Berlin je hatte. Jedes Detail stimmt – von der Musik bis zum letzten Bissen."</p>
+                    <p class="m-author">— Lena K., Berlin</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Der Kaffee ist außergewöhnlich. Single Origin, perfekt gezogen. Ich komme jetzt jeden Samstag."</p>
+                    <p class="m-author">— Markus T., Berlin</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„FORÊT ist mein Lieblingsort in Mitte. Die Atmosphäre ist so besonders – ruhig, grün, warm."</p>
+                    <p class="m-author">— Julia R., Prenzlauer Berg</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Die Eggs Benedict sind ein Kunstwerk. Das ist kein Brunch – das ist Erfahrung."</p>
+                    <p class="m-author">— Sophie M., Kreuzberg</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Endlich ein Café, das Qualität über Quantität stellt. Saisonale Gerichte, ehrliche Zutaten."</p>
+                    <p class="m-author">— David H., Friedrichshain</p>
+                </div>
+                <div class="m-card">
+                    <div class="m-stars">★★★★★</div>
+                    <p class="m-text">„Die Ricotta Pancakes haben mein Leben verändert. Kein Scherz. Ich träume davon."</p>
+                    <p class="m-author">— Anna B., Charlottenburg</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation -->
+    <section id="reservation">
+        <div class="res-image">
+            <img src="https://images.pexels.com/photos/1579739/pexels-photo-1579739.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Tisch reservieren">
+        </div>
+        <div class="res-content">
+            <p class="s-label reveal">Reservierung</p>
+            <h2 class="s-title reveal reveal-delay-1">Euren Tisch<br><em>sichern</em></h2>
+            <p class="s-body reveal reveal-delay-2" style="margin-top: 20px;">
+                Für besondere Anlässe, Gruppen oder wenn ihr sicher gehen wollt – reserviert direkt via WhatsApp.
+            </p>
+            <form class="res-form reveal reveal-delay-3" onsubmit="sendWA(event)">
+                <div class="res-row">
+                    <div class="form-group">
+                        <label for="name">Ihr Name</label>
+                        <input type="text" id="name" placeholder="Vorname Nachname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefon</label>
+                        <input type="tel" id="phone" placeholder="+49 ..." required>
+                    </div>
+                </div>
+                <div class="res-row">
+                    <div class="form-group">
+                        <label for="date">Datum</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Uhrzeit</label>
+                        <input type="time" id="time" min="08:00" max="17:30" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Anzahl Gäste</label>
+                    <select id="guests">
+                        <option value="1">1 Person</option>
+                        <option value="2" selected>2 Personen</option>
+                        <option value="3">3 Personen</option>
+                        <option value="4">4 Personen</option>
+                        <option value="5+">5+ Personen</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="note">Besondere Wünsche</label>
+                    <textarea id="note" placeholder="Geburtstag, Allergien, Sonderwünsche …"></textarea>
+                </div>
+                <button type="submit" class="btn-wa">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.113 1.524 5.843L0 24l6.343-1.501A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.896 0-3.674-.487-5.22-1.341l-.374-.222-3.876.917.974-3.769-.243-.39A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    Via WhatsApp reservieren
+                </button>
+            </form>
+            <p class="res-note reveal">Wir antworten innerhalb weniger Minuten.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">FORÊT</div>
+                <p class="footer-tagline">
+                    Ein Ort für langsame Morgen, saisonale Küche und echten Kaffee. Berlin Mitte.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#about">Über uns</a></li>
+                    <li><a href="#menu-preview">Speisekarte</a></li>
+                    <li><a href="#gallery">Atmosphäre</a></li>
+                    <li><a href="#reservation">Reservierung</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Öffnungszeiten</h4>
+                <p>Mo–Fr &nbsp; 08:00 – 18:00<br>Sa–So &nbsp; 09:00 – 17:00<br><br>Küche bis 30 min vor Schließung</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <p>Torstraße 45<br>10119 Berlin Mitte<br><br>+49 163 6414 197<br>hallo@foret-cafe.de</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-copy">
+                &copy; 2025 FORÊT Café & Küche · Website erstellt von
+                <a href="mailto:vinayakgaming@gmail.com">Vin</a>
+            </p>
+            <div class="footer-socials">
+                <a href="#">Instagram</a>
+                <a href="#">Google Maps</a>
+                <a href="https://wa.me/491636414197" target="_blank">WhatsApp</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ─── INTRO ───────────────────────────────
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('intro').classList.add('hidden');
+                document.body.style.overflow = '';
+                // Trigger hero image scale
+                document.getElementById('hero-img').style.transform = 'scale(1)';
+            }, 2400);
+        });
+        document.body.style.overflow = 'hidden';
+
+        // ─── CURSOR ──────────────────────────────
+        const cursor = document.getElementById('cursor');
+        const ring   = document.getElementById('cursor-ring');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+
+        document.addEventListener('mousemove', e => {
+            mx = e.clientX; my = e.clientY;
+            cursor.style.left = mx + 'px';
+            cursor.style.top  = my + 'px';
+        });
+
+        (function animRing() {
+            rx += (mx - rx) * 0.12;
+            ry += (my - ry) * 0.12;
+            ring.style.left = rx + 'px';
+            ring.style.top  = ry + 'px';
+            requestAnimationFrame(animRing);
+        })();
+
+        document.querySelectorAll('a, button, .dish-card, .m-card, input, select, textarea').forEach(el => {
+            el.addEventListener('mouseenter', () => { cursor.classList.add('hovering'); ring.classList.add('hovering'); });
+            el.addEventListener('mouseleave', () => { cursor.classList.remove('hovering'); ring.classList.remove('hovering'); });
+        });
+
+        // ─── NAV SCROLL ──────────────────────────
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // ─── SCROLL REVEAL ────────────────────────
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // ─── MOBILE NAV ──────────────────────────
+        let menuOpen = false;
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            const links = document.querySelector('.nav-links');
+            const cta = document.querySelector('.nav-cta');
+            if (menuOpen) {
+                links.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,26,13,0.97);align-items:center;justify-content:center;gap:32px;z-index:99;';
+                if (cta) { links.appendChild(cta); cta.style.display = 'block'; }
+            } else {
+                links.style.cssText = '';
+                if (cta) { nav.appendChild(cta); cta.style.display = ''; }
+            }
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(a => {
+            a.addEventListener('click', () => { if (menuOpen) toggleMenu(); });
+        });
+
+        // ─── WHATSAPP FORM ────────────────────────
+        function sendWA(e) {
+            e.preventDefault();
+            const name   = document.getElementById('name').value.trim();
+            const phone  = document.getElementById('phone').value.trim();
+            const date   = document.getElementById('date').value;
+            const time   = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            const note   = document.getElementById('note').value.trim();
+
+            if (!name || !phone || !date || !time) {
+                alert('Bitte alle Pflichtfelder ausfüllen.');
+                return;
+            }
+
+            const msg =
+                'Hallo FORÊT! Ich möchte einen Tisch reservieren:\n' +
+                '• Name: '    + name    + '\n' +
+                '• Telefon: ' + phone   + '\n' +
+                '• Datum: '   + date    + '\n' +
+                '• Uhrzeit: ' + time    + '\n' +
+                '• Gäste: '   + guests  + '\n' +
+                '• Wünsche: ' + (note || '—');
+
+            window.open('https://wa.me/491636414197?text=' + encodeURIComponent(msg), '_blank');
+        }
+    </script>
+</body>
+</html>
